@@ -12,7 +12,7 @@ int main() {
     printf("Enter x(to be modified): ");
     scanf("%u", &x);
 
-   printf("Enter p(start pos of modificaton): ");
+    printf("Enter p(start pos of modification): ");
     scanf("%d", &p);
 
     printf("Enter n(number of bits to be modified): ");
@@ -40,9 +40,9 @@ unsigned invert(unsigned x, int p, int n) {
 
 /* old version (commented out)
 step 1: make all the bits that have t0 be modified 0, remaining bits are left intact
-        step 1.1) (x >> (p  + 1)): left shift x to get the bits that have to modified
+        step 1.1) (x >> (p  + 1)): right shift x to get the bits that have to modified
         to the rightmost side
-        step 1.2) << (p + 1): the result from the prev step is then right shifted the
+        step 1.2) << (p + 1): the result from the prev step is then left shifted the
         same times to essentially make the rightmost bits that come after bits that 
         have to be modified as 0
         step 1.3) ~(~0 << (p - n + 1)) & x: left shift all 1's to make the bits that
