@@ -21,7 +21,14 @@ int main() {
     printf("Enter number to find: ");
     scanf("%d", &to_find);
 
-    printf("%d found at position %d\n", to_find, binsearch(to_find, arr, n));
+    int pos = binsearch(to_find, arr, n);
+
+    if (pos != -1)
+        printf("%d found at position %d\n", to_find, pos);
+    else
+        printf("%d not found\n", to_find);
+
+    return 0;
 }
 
 int binsearch(int x, int v[], int n) {
@@ -36,6 +43,6 @@ int binsearch(int x, int v[], int n) {
             low = mid + 1;
     }
 
-    /* no match */
-    return high;
+    if (v[low] == x) return low;
+    else return -1;
 }
